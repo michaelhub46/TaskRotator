@@ -1,0 +1,6 @@
+@TaskRotator_HostAddress = http://localhost:5169
+
+GET {{TaskRotator_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
