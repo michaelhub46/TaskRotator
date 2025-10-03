@@ -1,6 +1,112 @@
 @TaskRotator_HostAddress = http://localhost:5169
 
-GET {{TaskRotator_HostAddress}}/weatherforecast/
+# Test the TaskRotator API
+
+# Create Users
+POST {{TaskRotator_HostAddress}}/users
+Content-Type: application/json
+
+{
+    "name": "Alice"
+}
+
+###
+
+POST {{TaskRotator_HostAddress}}/users
+Content-Type: application/json
+
+{
+    "name": "Bob"
+}
+
+###
+
+POST {{TaskRotator_HostAddress}}/users
+Content-Type: application/json
+
+{
+    "name": "Charlie"
+}
+
+###
+
+# Get all users
+GET {{TaskRotator_HostAddress}}/users
 Accept: application/json
+
+###
+
+# Create Tasks (should be auto-assigned to users)
+POST {{TaskRotator_HostAddress}}/tasks
+Content-Type: application/json
+
+{
+    "title": "Setup Database"
+}
+
+###
+
+POST {{TaskRotator_HostAddress}}/tasks
+Content-Type: application/json
+
+{
+    "title": "Implement Authentication"
+}
+
+###
+
+POST {{TaskRotator_HostAddress}}/tasks
+Content-Type: application/json
+
+{
+    "title": "Create User Interface"
+}
+
+###
+
+POST {{TaskRotator_HostAddress}}/tasks
+Content-Type: application/json
+
+{
+    "title": "Write Unit Tests"
+}
+
+###
+
+POST {{TaskRotator_HostAddress}}/tasks
+Content-Type: application/json
+
+{
+    "title": "Deploy to Production"
+}
+
+###
+
+# Get all tasks
+GET {{TaskRotator_HostAddress}}/tasks
+Accept: application/json
+
+###
+
+# Complete a task (replace with actual task ID)
+PUT {{TaskRotator_HostAddress}}/tasks/00000000-0000-0000-0000-000000000000/complete
+
+###
+
+# Delete a user (replace with actual user name) - this will unassign their tasks
+DELETE {{TaskRotator_HostAddress}}/users/Charlie
+
+###
+
+# Task Rotation Management
+
+# Get rotation status
+GET {{TaskRotator_HostAddress}}/tasks/rotation-status
+Accept: application/json
+
+###
+
+# Manually trigger task rotation
+POST {{TaskRotator_HostAddress}}/tasks/rotate
 
 ###
